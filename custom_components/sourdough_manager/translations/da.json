@@ -1,0 +1,389 @@
+{
+  "title": "Surdejsmanager",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tilføj en surdejsstarter",
+        "description": "Påkrævet: Starterens navn, opbevaringssted samt fodringsintervaller for køkkenbord og køleskab. Seneste fodring er valgfri og kan registreres senere med knappen Fodret nu. Alle påmindelsesintegrationer og eksterne Home Assistant-entiteter er valgfrie. Lad mål være tomme, og slå valgfrie funktioner fra, hvis du kun vil holde styr på tidsplanen.",
+        "data": {
+          "name": "Starterens navn",
+          "location": "Opbevaringssted",
+          "last_fed": "Senest fodret (valgfrit)",
+          "bench_interval_hours": "Fodringsinterval på køkkenbordet",
+          "fridge_interval_hours": "Fodringsinterval i køleskabet",
+          "preferred_time_enabled": "Brug et foretrukket fodringstidspunkt",
+          "bench_preferred_feed_time": "Foretrukket fodringstidspunkt på køkkenbordet",
+          "fridge_preferred_feed_time": "Foretrukket fodringstidspunkt i køleskabet",
+          "holiday_mode_entity": "Sensor til ferietilstand (valgfri)",
+          "holiday_mode_policy": "Påmindelsespolitik for ferietilstand",
+          "due_soon_hours": "Påmindelse på forhånd",
+          "notification_targets": "Notifikationsmål (valgfrit)",
+          "overdue_interval_minutes": "Gentagelsesinterval for påmindelser efter forfald",
+          "quiet_hours_enabled": "Aktivér stilleperioder",
+          "quiet_start": "Stilleperioden begynder",
+          "quiet_end": "Stilleperioden slutter",
+          "confirm_feed": "Bekræft registrerede fodringer",
+          "audio_enabled": "Aktivér lydpåmindelser",
+          "occupancy_audio_only": "Afspil kun talepåmindelser, når nogen er hjemme",
+          "occupancy_entity": "Sensor for, om nogen er hjemme (valgfri)",
+          "audio_tts_entity": "Tekst-til-tale-udbyder (valgfri)",
+          "audio_targets": "Lydafspillere (valgfrit)",
+          "audio_lead_time_hours": "Lydpåmindelse på forhånd",
+          "audio_interval_minutes": "Interval for lydpåmindelser",
+          "audio_volume_percent": "Lydstyrke for meddelelser",
+          "disruptive_max_count": "Maksimalt antal forstyrrende påmindelser pr. fodringscyklus",
+          "disruptive_max_overdue_hours": "Stop forstyrrende påmindelser efter antal timer siden forfald",
+          "light_targets": "Lamper til påmindelser (valgfrit)",
+          "light_color": "Farve på lyspåmindelse",
+          "light_flash_count": "Antal lysblink",
+          "light_pulse_seconds": "Varighed af lysimpuls",
+          "light_gap_seconds": "Pause mellem lysimpulser"
+        },
+        "data_description": {
+          "last_fed": "Valgfrit. Lad feltet være tomt, hvis starteren endnu ikke er blevet fodret.",
+          "bench_interval_hours": "Antal timer mellem fodringer, når starteren opbevares på køkkenbordet. Standard: 48.",
+          "fridge_interval_hours": "Antal timer mellem fodringer, når starteren opbevares i køleskabet. Standard: 168.",
+          "preferred_time_enabled": "Tilpas intervalbaserede fodringstidspunkter, så de følger et fast lokalt klokkeslæt.",
+          "bench_preferred_feed_time": "Det lokale klokkeslæt, hvor starteren på køkkenbordet skal fodres.",
+          "fridge_preferred_feed_time": "Det lokale klokkeslæt, hvor starteren i køleskabet skal fodres.",
+          "holiday_mode_entity": "Valgfrit. Eksisterende binær sensor, der bruges til at registrere ferietilstand. Lad feltet være tomt, hvis ferietilstand ikke skal påvirke påmindelserne.",
+          "holiday_mode_policy": "Vælg, om ferietilstand kun skal undertrykke pushmeddelelser, undertrykke alle påmindelser eller ignoreres.",
+          "due_soon_hours": "Hvor mange timer før fodringstidspunktet den første påmindelse skal sendes. Brug 0 for at deaktivere den tidlige påmindelse.",
+          "notification_targets": "Valgfrit. Vælg en eller flere notifikationsentiteter til pushpåmindelser. Lad feltet være tomt for at deaktivere pushmeddelelser.",
+          "overdue_interval_minutes": "Antal minutter mellem påmindelser, efter fodringen er forfalden. Minimum: 5.",
+          "quiet_hours_enabled": "Undertryk planlagte påmindelser i den konfigurerede natperiode.",
+          "quiet_start": "Der sendes ingen planlagte påmindelser fra dette tidspunkt.",
+          "quiet_end": "Planlagte påmindelser genoptages på dette tidspunkt.",
+          "confirm_feed": "Send en bekræftelse til de samme mål, hver gang en fodring registreres.",
+          "audio_enabled": "Afspil fodringspåmindelser via Home Assistant-medieafspillere.",
+          "occupancy_audio_only": "Når funktionen er aktiveret, afspilles lyd kun, når den konfigurerede hjemmesensor er slået til.",
+          "occupancy_entity": "Valgfrit. Binær sensor, der angiver, om nogen er hjemme. Bruges kun, når lydpåmindelser afhænger af, om nogen er hjemme. Standard: binary_sensor.house_occupied.",
+          "audio_tts_entity": "Valgfrit. Vælg den stemme eller tekst-til-tale-udbyder, der skal bruges til lydpåmindelser.",
+          "audio_targets": "Valgfrit. Vælg en eller flere medieafspillere til lydpåmindelser. Utilgængelige afspillere springes over.",
+          "audio_lead_time_hours": "Antal timer før fodringstidspunktet, hvor talepåmindelser skal begynde. Brug 0 for først at begynde, når fodringen er forfalden.",
+          "audio_interval_minutes": "Antal minutter mellem talepåmindelser. Lydpåmindelser respekterer også stilleperioder og udsættelse.",
+          "audio_volume_percent": "Midlertidig lydstyrke for talepåmindelser. Afspillerens tidligere lydstyrke gendannes efter meddelelsen.",
+          "disruptive_max_count": "Maksimalt antal lyd-/lyspåmindelsescyklusser, før de stopper indtil næste fodring. Brug 0 for ubegrænset antal.",
+          "disruptive_max_overdue_hours": "Stop lyd- og lyspåmindelser så mange timer efter fodringstidspunktet. Pushpåmindelser fortsætter. Brug 0 for ubegrænset antal timer.",
+          "light_targets": "Valgfrit. Vælg lamper, der kan skifte farve, og som skal blinke, når der sendes en push- eller lydpåmindelse om fodring. Lad feltet være tomt for at deaktivere lyspåmindelser.",
+          "light_color": "Vælg farven på påmindelsesblinket. Standardfarven er rød.",
+          "light_flash_count": "Antal farveblink i hver lyspåmindelse. Standard: 3.",
+          "light_pulse_seconds": "Antal sekunder, påmindelsesfarven er synlig ved hvert blink. Standard: 1.",
+          "light_gap_seconds": "Antal sekunder med den oprindelige farve eller slukket lys mellem blinkene. Standard: 0,25."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Fodringspåmindelser",
+        "description": "Til grundlæggende planlægning skal du kun angive fodringsintervallerne for køkkenbord og køleskab. Foretrukne tidspunkter, ferietilstand, push, stilleperioder, lyd, tilstedeværelse og lyspåmindelser er valgfrie. Lad målvalgene være tomme, og hold valgfrie funktioner deaktiveret, hvis de ikke er nødvendige.",
+        "data": {
+          "bench_interval_hours": "Fodringsinterval på køkkenbordet",
+          "fridge_interval_hours": "Fodringsinterval i køleskabet",
+          "preferred_time_enabled": "Brug et foretrukket fodringstidspunkt",
+          "bench_preferred_feed_time": "Foretrukket fodringstidspunkt på køkkenbordet",
+          "fridge_preferred_feed_time": "Foretrukket fodringstidspunkt i køleskabet",
+          "holiday_mode_entity": "Sensor til ferietilstand (valgfri)",
+          "holiday_mode_policy": "Påmindelsespolitik for ferietilstand",
+          "due_soon_hours": "Påmindelse på forhånd",
+          "notification_targets": "Notifikationsmål (valgfrit)",
+          "overdue_interval_minutes": "Gentagelsesinterval for påmindelser efter forfald",
+          "quiet_hours_enabled": "Aktivér stilleperioder",
+          "quiet_start": "Stilleperioden begynder",
+          "quiet_end": "Stilleperioden slutter",
+          "confirm_feed": "Bekræft registrerede fodringer",
+          "audio_enabled": "Aktivér lydpåmindelser",
+          "occupancy_audio_only": "Afspil kun talepåmindelser, når nogen er hjemme",
+          "occupancy_entity": "Sensor for, om nogen er hjemme (valgfri)",
+          "audio_tts_entity": "Tekst-til-tale-udbyder (valgfri)",
+          "audio_targets": "Lydafspillere (valgfrit)",
+          "audio_lead_time_hours": "Lydpåmindelse på forhånd",
+          "audio_interval_minutes": "Interval for lydpåmindelser",
+          "audio_volume_percent": "Lydstyrke for meddelelser",
+          "disruptive_max_count": "Maksimalt antal forstyrrende påmindelser pr. fodringscyklus",
+          "disruptive_max_overdue_hours": "Stop forstyrrende påmindelser efter antal timer siden forfald",
+          "light_targets": "Lamper til påmindelser (valgfrit)",
+          "light_color": "Farve på lyspåmindelse",
+          "light_flash_count": "Antal lysblink",
+          "light_pulse_seconds": "Varighed af lysimpuls",
+          "light_gap_seconds": "Pause mellem lysimpulser"
+        },
+        "data_description": {
+          "bench_interval_hours": "Antal timer mellem fodringer, når starteren opbevares på køkkenbordet.",
+          "fridge_interval_hours": "Antal timer mellem fodringer, når starteren opbevares i køleskabet.",
+          "preferred_time_enabled": "Tilpas intervalbaserede fodringstidspunkter, så de følger et fast lokalt klokkeslæt.",
+          "bench_preferred_feed_time": "Det lokale klokkeslæt, hvor starteren på køkkenbordet skal fodres.",
+          "fridge_preferred_feed_time": "Det lokale klokkeslæt, hvor starteren i køleskabet skal fodres.",
+          "holiday_mode_entity": "Valgfrit. Eksisterende binær sensor, der bruges til at registrere ferietilstand. Lad feltet være tomt, hvis ferietilstand ikke skal påvirke påmindelserne.",
+          "holiday_mode_policy": "Vælg, om ferietilstand kun skal undertrykke pushmeddelelser, undertrykke alle påmindelser eller ignoreres.",
+          "due_soon_hours": "Antal timer før fodringstidspunktet, hvor den første påmindelse skal sendes. Brug 0 for at deaktivere den tidlige påmindelse.",
+          "notification_targets": "Valgfrit. Vælg en eller flere notifikationsentiteter til pushpåmindelser. Lad feltet være tomt for at deaktivere pushmeddelelser.",
+          "overdue_interval_minutes": "Antal minutter mellem påmindelser, efter fodringen er forfalden. Minimum: 5.",
+          "quiet_hours_enabled": "Undertryk planlagte påmindelser i den konfigurerede natperiode.",
+          "quiet_start": "Der sendes ingen planlagte påmindelser fra dette tidspunkt.",
+          "quiet_end": "Planlagte påmindelser genoptages på dette tidspunkt.",
+          "confirm_feed": "Send en bekræftelse til de samme mål, hver gang en fodring registreres.",
+          "audio_enabled": "Afspil fodringspåmindelser via Home Assistant-medieafspillere.",
+          "occupancy_audio_only": "Når funktionen er aktiveret, afspilles lyd kun, når den konfigurerede hjemmesensor er slået til.",
+          "occupancy_entity": "Valgfrit. Binær sensor, der angiver, om nogen er hjemme. Bruges kun, når lydpåmindelser afhænger af, om nogen er hjemme. Standard: binary_sensor.house_occupied.",
+          "audio_tts_entity": "Valgfrit. Vælg den stemme eller tekst-til-tale-udbyder, der skal bruges til lydpåmindelser.",
+          "audio_targets": "Valgfrit. Vælg en eller flere medieafspillere til lydpåmindelser. Utilgængelige afspillere springes over.",
+          "audio_lead_time_hours": "Antal timer før fodringstidspunktet, hvor talepåmindelser skal begynde. Brug 0 for først at begynde, når fodringen er forfalden.",
+          "audio_interval_minutes": "Antal minutter mellem talepåmindelser. Lydpåmindelser respekterer også stilleperioder og udsættelse.",
+          "audio_volume_percent": "Midlertidig lydstyrke for talepåmindelser. Afspillerens tidligere lydstyrke gendannes efter meddelelsen.",
+          "disruptive_max_count": "Maksimalt antal lyd-/lyspåmindelsescyklusser, før de stopper indtil næste fodring. Brug 0 for ubegrænset antal.",
+          "disruptive_max_overdue_hours": "Stop lyd- og lyspåmindelser så mange timer efter fodringstidspunktet. Pushpåmindelser fortsætter. Brug 0 for ubegrænset antal timer.",
+          "light_targets": "Valgfrit. Vælg lamper, der kan skifte farve, og som skal blinke, når der sendes en push- eller lydpåmindelse om fodring. Lad feltet være tomt for at deaktivere lyspåmindelser.",
+          "light_color": "Vælg farven på påmindelsesblinket. Standardfarven er rød.",
+          "light_flash_count": "Antal farveblink i hver lyspåmindelse. Standard: 3.",
+          "light_pulse_seconds": "Antal sekunder, påmindelsesfarven er synlig ved hvert blink. Standard: 1.",
+          "light_gap_seconds": "Antal sekunder med den oprindelige farve eller slukket lys mellem blinkene. Standard: 0,25."
+        }
+      }
+    }
+  },
+  "selector": {
+    "location": {
+      "options": {
+        "bench": "Køkkenbord",
+        "refrigerator": "Køleskab"
+      }
+    },
+    "holiday_mode_policy": {
+      "options": {
+        "suppress_push": "Undertryk kun pushmeddelelser",
+        "suppress_all": "Undertryk alle påmindelser",
+        "ignore": "Ignorer ferietilstand"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_fed": {
+        "name": "Senest fodret"
+      },
+      "next_feed_due": {
+        "name": "Næste fodring forfalden"
+      },
+      "bench_feed_frequency": {
+        "name": "Fodringsinterval på køkkenbordet"
+      },
+      "fridge_feed_frequency": {
+        "name": "Fodringsinterval i køleskabet"
+      },
+      "reminder_lead_time": {
+        "name": "Påmindelse på forhånd"
+      },
+      "notification_targets": {
+        "name": "Notifikationsmål"
+      },
+      "overdue_reminder_interval": {
+        "name": "Gentagelsesinterval for påmindelser efter forfald"
+      },
+      "quiet_hours": {
+        "name": "Stilleperiode"
+      },
+      "feed_confirmation": {
+        "name": "Fodringsbekræftelse"
+      },
+      "last_reminder_sent": {
+        "name": "Seneste påmindelse sendt"
+      },
+      "audio_reminders": {
+        "name": "Lydpåmindelser"
+      },
+      "audio_tts_provider": {
+        "name": "Lydstemme"
+      },
+      "audio_targets": {
+        "name": "Lydafspillere"
+      },
+      "audio_lead_time": {
+        "name": "Lydpåmindelse på forhånd"
+      },
+      "audio_reminder_interval": {
+        "name": "Interval for lydpåmindelser"
+      },
+      "last_audio_reminder": {
+        "name": "Seneste lydpåmindelse"
+      },
+      "light_targets": {
+        "name": "Lamper til påmindelser"
+      },
+      "last_light_reminder": {
+        "name": "Seneste lyspåmindelse"
+      },
+      "audio_volume": {
+        "name": "Lydstyrke for meddelelser"
+      },
+      "light_color": {
+        "name": "Farve på lyspåmindelse"
+      },
+      "light_timing": {
+        "name": "Tidsindstillinger for lyspåmindelse"
+      },
+      "preferred_feed_time": {
+        "name": "Foretrukket fodringstidspunkt"
+      },
+      "feed_history": {
+        "name": "Fodringshistorik"
+      },
+      "schedule_status": {
+        "name": "Tidsplanstatus",
+        "state": {
+          "on_schedule": "Planen følges",
+          "due_today": "Skal fodres i dag",
+          "due_soon": "Skal snart fodres",
+          "overdue": "Afventer fodring",
+          "holiday": "Ferietilstand",
+          "holiday_push_suppressed": "Ferietilstand — pushmeddelelser undertrykt",
+          "snoozed": "Udsat",
+          "quiet_hours": "Stilleperiode",
+          "silent_until_feed": "Lydløs indtil næste fodring",
+          "reminders_disabled": "Påmindelser deaktiveret"
+        }
+      },
+      "next_reminder": {
+        "name": "Næste påmindelse"
+      },
+      "reminder_channels": {
+        "name": "Påmindelseskanaler"
+      },
+      "disruptive_reminder_count": {
+        "name": "Antal forstyrrende påmindelser"
+      },
+      "holiday_mode_policy": {
+        "name": "Politik for ferietilstand"
+      },
+      "audio_occupancy_policy": {
+        "name": "Politik for lyd og tilstedeværelse"
+      }
+    },
+    "binary_sensor": {
+      "feed_due": {
+        "name": "Fodring forfalden"
+      },
+      "feed_due_soon": {
+        "name": "Fodring forfalder snart"
+      },
+      "feed_due_today": {
+        "name": "Fodring forfalder i dag"
+      },
+      "configuration_problem": {
+        "name": "Konfigurationsproblem"
+      }
+    },
+    "button": {
+      "fed_now": {
+        "name": "Fodret nu"
+      },
+      "snooze": {
+        "name": "Udsæt påmindelser"
+      },
+      "test_push_reminder": {
+        "name": "Test pushpåmindelse"
+      },
+      "test_audio_reminder": {
+        "name": "Test lydpåmindelse"
+      },
+      "delay_next_feed": {
+        "name": "Udskyd næste fodring"
+      },
+      "feed_and_refrigerate": {
+        "name": "Fodr og sæt på køl"
+      },
+      "apply_feed_correction": {
+        "name": "Anvend rettelse af fodring"
+      },
+      "delete_selected_feed": {
+        "name": "Slet valgt fodring"
+      }
+    },
+    "date": {
+      "last_fed_date": {
+        "name": "Korrigeret fodringsdato"
+      },
+      "next_feed_date": {
+        "name": "Næste fodringsdato"
+      }
+    },
+    "time": {
+      "last_fed_clock": {
+        "name": "Korrigeret fodringstidspunkt"
+      },
+      "next_feed_time": {
+        "name": "Næste fodringstidspunkt"
+      }
+    },
+    "select": {
+      "storage_location": {
+        "name": "Opbevaringssted",
+        "state": {
+          "bench": "Køkkenbord",
+          "refrigerator": "Køleskab"
+        }
+      },
+      "snooze_duration": {
+        "name": "Varighed af udsættelse",
+        "state": {
+          "1": "1 time",
+          "3": "3 timer",
+          "12": "12 timer"
+        }
+      },
+      "delay_duration": {
+        "name": "Varighed af udskydelse",
+        "state": {
+          "1": "1 time",
+          "3": "3 timer",
+          "tomorrow_morning": "I morgen tidlig"
+        }
+      },
+      "feed_to_edit": {
+        "name": "Fodring, der skal redigeres"
+      }
+    },
+    "switch": {
+      "reminders": {
+        "name": "Påmindelser"
+      },
+      "push_reminders": {
+        "name": "Pushpåmindelser"
+      },
+      "audio_reminders": {
+        "name": "Lydpåmindelser"
+      },
+      "light_reminders": {
+        "name": "Lyspåmindelser"
+      },
+      "silent_until_next_feed": {
+        "name": "Lydløs indtil næste fodring"
+      }
+    },
+    "calendar": {
+      "feeding_calendar": {
+        "name": "Fodringskalender"
+      }
+    },
+    "event": {
+      "starter_event": {
+        "name": "Starteraktivitet",
+        "state": {
+          "feed_recorded": "Fodring registreret",
+          "due_soon": "Fodring forfalder snart",
+          "overdue": "Fodring afventes",
+          "location_changed": "Opbevaringssted ændret",
+          "deadline_delayed": "Fodringstidspunkt ændret"
+        }
+      }
+    }
+  },
+  "issues": {
+    "invalid_targets": {
+      "title": "{starter} mangler påmindelsesmål",
+      "description": "Disse konfigurerede entiteter findes ikke længere: {targets}. Åbn indstillingerne for Surdejsmanager, og vælg gyldige erstatningsmål."
+    }
+  }
+}
